@@ -41,6 +41,14 @@ p { margin: 0 0 1.2rem; }
 .button { display: inline-block; margin: 8px 16px 0 0; padding: 12px 22px; color: var(--paper); background: var(--forest); border: 2px solid var(--forest); text-decoration: none; font-weight: bold; }
 .button.secondary { color: var(--forest); background: transparent; }
 .button:hover { text-decoration: underline; }
+.gameplay { border-top: 2px solid var(--forest); padding: 32px 0 44px; }
+.gameplay h2 { margin: 0 0 22px; }
+.gameplay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; }
+.gameplay figure { margin: 0; min-width: 0; }
+.gameplay video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--ink); border-radius: 8px; }
+.gameplay figcaption { padding-top: 12px; }
+.gameplay h3 { margin: 0 0 6px; }
+.gameplay p { margin: 0; font-size: .94rem; }
 .feature-strip { border-top: 2px solid var(--forest); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding: 36px 0 54px; }
 .feature-strip h2 { margin-top: 0; font-size: 1.65rem; }
 .feature-strip p { margin: 0; }
