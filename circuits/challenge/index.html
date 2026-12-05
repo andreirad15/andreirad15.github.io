@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four wires are missing. Trace a path that sends one lift up and the other down, then reveal the solution from Circuits.">
+  <meta name="theme-color" content="#0b4553">
+  <title>Four wires. Two lifts. | Circuits</title>
+  <link rel="canonical" href="https://andreirad15.github.io/circuits/challenge/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Four wires. Two lifts. | Circuits">
+  <meta property="og:description" content="Can you power both lifts with two straight wires and two corners? Follow the circuit and reveal the solution.">
+  <meta property="og:url" content="https://andreirad15.github.io/circuits/challenge/">
+  <meta property="og:image" content="https://andreirad15.github.io/circuits/share-preview.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Three Circuits puzzles showing a garage door, a railway crossing, and glowing bulbs.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .challenge-page .header-inner { min-height: 74px; }
+    .challenge-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 465px); gap: clamp(32px, 7vw, 88px); align-items: start; padding-block: clamp(42px, 7vw, 86px) 60px; }
+    .challenge-copy h1 { max-width: 10ch; }
+    .challenge-copy .lead { max-width: 38ch; }
+    .store-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .store-links .button { margin: 0; padding: 9px 16px; }
+    .challenge-gallery { min-width: 0; }
+    .challenge-gallery figure { margin: 0; }
+    .challenge-frame { aspect-ratio: 1 / 1.07; overflow: hidden; border-radius: 8px; background: #28191b; }
+    .challenge-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+    .solution .challenge-frame img { object-position: center 46%; }
+    .challenge-gallery figcaption { margin-top: 9px; font-size: .92rem; }
+    .challenge-gallery .solution { margin-top: 20px; padding: 0; border-top: 2px solid var(--forest); border-bottom: 0; }
+    .solution summary { padding: 14px 0 16px; color: var(--forest); }
+    .solution summary:hover { text-decoration: underline; }
+    .solution .when-open { display: none; }
+    .solution[open] .when-open { display: inline; }
+    .solution[open] .when-closed { display: none; }
+    .solution .store-links { margin-top: 16px; }
+    @media (max-width: 760px) {
+      .challenge-page .header-inner { flex-direction: row; align-items: center; flex-wrap: wrap; min-height: 68px; }
+      .challenge-page .header .nav { gap: 14px; }
+      .challenge-layout { grid-template-columns: 1fr; gap: 26px; padding-block: 34px 46px; }
+      .challenge-copy h1 { max-width: none; margin-bottom: 14px; }
+      .challenge-copy .lead { margin-bottom: 13px; }
+    }
+  </style>
+</head>
+<body class="challenge-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="header-inner wrap">
+      <a class="brand" href="../">Circuits<small>Wire-puzzle game</small></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../">Game</a><a href="../press/">Press kit</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap challenge-layout">
+    <section class="challenge-copy" aria-labelledby="challenge-title">
+      <h1 id="challenge-title">Four wires. Two lifts.</h1>
+      <p class="lead">Trace a path with two straight wires and two corners. Give each lift its own branch so one goes up and the other down.</p>
+      <p>Circuits is free to download on iPhone and Android.</p>
+      <div class="store-links">
+        <a class="button" href="https://apps.apple.com/us/app/circuits-logic-wire-puzzle/id6836859868">App Store</a>
+        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits">Google Play</a>
+      </div>
+    </section>
+    <div class="challenge-gallery">
+      <figure>
+        <div class="challenge-frame"><img src="lifts-puzzle.webp" width="800" height="1423" fetchpriority="high" alt="An unfinished Circuits board with two lift towers between a battery and an open path. Four wire pieces remain in the tray."></div>
+        <figcaption>Level 134, before the wires are placed.</figcaption>
+      </figure>
+      <details class="solution">
+        <summary><span class="when-closed">Reveal the solution</span><span class="when-open">Hide the solution</span></summary>
+        <figure>
+          <div class="challenge-frame"><img src="lifts-solution.webp" width="800" height="1423" loading="lazy" decoding="async" alt="The lit wires form two branches. The left lift is up and the right lift is down."></div>
+          <figcaption>One branch powers each lift. They reach different floors when you press TEST.</figcaption>
+        </figure>
+        <div class="store-links">
+          <a class="button" href="https://apps.apple.com/us/app/circuits-logic-wire-puzzle/id6836859868">App Store</a>
+          <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits">Google Play</a>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner wrap">
+      <p><strong>Circuits</strong><small>© 2026 Eugen Andrei Rad.</small></p>
+      <nav class="nav" aria-label="Footer navigation"><a href="../press/">Press kit</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
