@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Four wires are missing. Trace a path that sends one lift up and the other down, then reveal the solution from Circuits.">
+  <meta name="description" content="Four wires are missing. Pick a route and test whether one lift goes up and the other down in this Circuits challenge.">
   <meta name="theme-color" content="#0b4553">
   <title>Four wires. Two lifts. | Circuits</title>
   <link rel="canonical" href="https://andreirad15.github.io/circuits/challenge/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Four wires. Two lifts. | Circuits">
-  <meta property="og:description" content="Can you power both lifts with two straight wires and two corners? Follow the circuit and reveal the solution.">
+  <meta property="og:description" content="Pick a route using two straight wires and two corners. Can you send one lift up and the other down?">
   <meta property="og:url" content="https://andreirad15.github.io/circuits/challenge/">
   <meta property="og:image" content="https://andreirad15.github.io/circuits/share-preview.png">
   <meta property="og:image:width" content="1024">
@@ -18,32 +18,66 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../style.css">
   <style>
+    [hidden] { display: none !important; }
     .challenge-page .header-inner { min-height: 74px; }
-    .challenge-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 465px); gap: clamp(32px, 7vw, 88px); align-items: start; padding-block: clamp(42px, 7vw, 86px) 60px; }
-    .challenge-copy h1 { max-width: 10ch; }
-    .challenge-copy .lead { max-width: 38ch; }
-    .store-links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .store-links .button { margin: 0; padding: 9px 16px; }
-    .challenge-gallery { min-width: 0; }
-    .challenge-gallery figure { margin: 0; }
-    .challenge-frame { aspect-ratio: 1 / 1.07; overflow: hidden; border-radius: 8px; background: #28191b; }
-    .challenge-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-    .solution .challenge-frame img { object-position: center 46%; }
-    .challenge-gallery figcaption { margin-top: 9px; font-size: .92rem; }
-    .challenge-gallery .solution { margin-top: 20px; padding: 0; border-top: 2px solid var(--forest); border-bottom: 0; }
-    .solution summary { padding: 14px 0 16px; color: var(--forest); }
-    .solution summary:hover { text-decoration: underline; }
-    .solution .when-open { display: none; }
-    .solution[open] .when-open { display: inline; }
-    .solution[open] .when-closed { display: none; }
-    .solution figure { margin-top: 8px; }
-    .solution .store-links { margin-top: 16px; }
+    .challenge-layout {
+      display: grid;
+      grid-template: "intro board" auto "play board" auto "stores board" 1fr / minmax(0, 1fr) minmax(300px, 535px);
+      column-gap: clamp(32px, 7vw, 88px);
+      row-gap: 22px;
+      align-items: start;
+      padding-block: clamp(36px, 6vw, 68px) 60px;
+    }
+    .challenge-copy { grid-area: intro; }
+    .challenge-copy h1 { margin-bottom: 14px; }
+    .challenge-copy .lead { max-width: 39ch; margin: 0; }
+    .challenge-board { grid-area: board; min-width: 0; margin: 0; }
+    .challenge-frame { position: relative; aspect-ratio: 800 / 515; overflow: hidden; border-radius: 8px; background: #28191b; }
+    .challenge-frame img, .challenge-frame canvas { position: absolute; display: block; width: 100%; }
+    .challenge-frame img { height: auto; top: -67.961%; }
+    .challenge-frame.solved img { top: -65%; }
+    .challenge-frame canvas { top: 0; height: 100%; }
+    .challenge-board figcaption { margin-top: 8px; font-size: .85rem; }
+    .challenge-play { grid-area: play; min-width: 0; }
+    .challenge-play fieldset { border: 0; min-width: 0; padding: 0; margin: 0; }
+    .challenge-play legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+    .routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 370px; }
+    .route { position: relative; display: block; cursor: pointer; }
+    .route input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: inherit; }
+    .route span {
+      display: block;
+      padding: 8px 4px;
+      border: 2px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      text-align: center;
+      font-weight: 700;
+    }
+    .route input:checked + span { background: var(--fern); border-color: var(--forest); }
+    .route input:focus-visible + span, .challenge-play button:focus-visible, .copy-link input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .route:hover span { border-color: var(--forest); }
+    .challenge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+    .challenge-actions button, .store-links .button { margin: 0; padding: 8px 15px; min-height: 44px; font: inherit; font-weight: 700; }
+    .challenge-actions button { cursor: pointer; }
+    .challenge-actions button:disabled { opacity: .6; cursor: default; }
+    .challenge-actions .text-button { padding-inline: 5px; background: transparent; color: var(--forest); border: 0; text-decoration: underline; text-underline-offset: .18em; }
+    .feedback { font-size: .9rem; line-height: 1.55; margin: 10px 0 0; }
+    .feedback:empty { margin: 0; }
+    .feedback[data-result] { padding: 8px 12px; border-left: 4px solid var(--forest); background: var(--fern); }
+    .feedback[data-result="retry"] { border-color: #9c5e14; background: #fff0cf; }
+    .copy-link { display: grid; gap: 4px; max-width: 370px; margin-top: 8px; font-size: .85rem; }
+    .copy-link input { width: 100%; padding: 8px; border: 1px solid var(--forest); background: var(--white); color: var(--ink); font: inherit; }
+    .challenge-stores { grid-area: stores; }
+    .challenge-stores p { font-size: .91rem; margin-bottom: 8px; }
+    .store-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     @media (max-width: 760px) {
       .challenge-page .header-inner { flex-direction: row; align-items: center; flex-wrap: wrap; min-height: 68px; padding-block: 14px; }
       .challenge-page .header .nav { gap: 14px; }
-      .challenge-layout { grid-template-columns: 1fr; gap: 26px; padding-block: 34px 46px; }
-      .challenge-copy h1 { max-width: none; margin-bottom: 14px; }
-      .challenge-copy .lead { margin-bottom: 13px; }
+      .challenge-layout { grid-template: "intro" auto "board" auto "play" auto "stores" auto / minmax(0, 1fr); gap: 18px; padding-block: 25px 42px; }
+      .challenge-copy h1 { font-size: clamp(2.15rem, 8.5vw, 3.9rem); margin-bottom: 9px; }
+      .challenge-copy .lead { font-size: 1rem; line-height: 1.6; }
+      .challenge-board { width: min(100%, 550px); }
     }
   </style>
 </head>
@@ -55,33 +89,60 @@
       <nav class="nav" aria-label="Main navigation"><a href="../">Game</a><a href="../press/">Press kit</a></nav>
     </div>
   </header>
-  <main id="main" class="wrap challenge-layout">
-    <section class="challenge-copy" aria-labelledby="challenge-title">
-      <h1 id="challenge-title">Four wires.<br>Two lifts.</h1>
-      <p class="lead">Trace a path with two straight wires and two corners. Give each lift its own branch so one goes up and the other down.</p>
-      <p>Circuits is free to download.</p>
+  <main id="main" class="wrap challenge-layout" aria-labelledby="challenge-title">
+    <section class="challenge-copy">
+      <h1 id="challenge-title">Four wires. Two lifts.</h1>
+      <p class="lead">One lift goes up, the other down. Which route completes the circuit with two straight wires and two corners?</p>
+    </section>
+    <figure class="challenge-board">
+      <div id="board-frame" class="challenge-frame">
+        <img id="board-image" src="lifts-puzzle.webp" width="800" height="1423" fetchpriority="high" alt="Level 134. A battery powers the outer loop. An open branch on the left needs four wires to reach the lower-right socket of the front lift.">
+        <canvas id="wire-preview" width="800" height="515" aria-hidden="true"></canvas>
+      </div>
+      <figcaption id="board-caption">Level 134 in Circuits. Pick a route to preview its four wires in teal.</figcaption>
+    </figure>
+    <section class="challenge-play" aria-label="Test a route">
+      <noscript><p>Turn on JavaScript to test a route.</p></noscript>
+      <form id="route-form" hidden>
+        <fieldset id="route-options">
+          <legend>Choose a route</legend>
+          <div class="routes">
+            <label class="route">
+              <input type="radio" name="route" value="a" aria-label="Route A" aria-describedby="route-a">
+              <span aria-hidden="true">A</span>
+            </label>
+            <label class="route">
+              <input type="radio" name="route" value="b" aria-label="Route B" aria-describedby="route-b">
+              <span aria-hidden="true">B</span>
+            </label>
+            <label class="route">
+              <input type="radio" name="route" value="c" aria-label="Route C" aria-describedby="route-c">
+              <span aria-hidden="true">C</span>
+            </label>
+          </div>
+          <span id="route-a" class="visually-hidden">The second straight wire crosses the direction of the first. The last corner turns toward the lift.</span>
+          <span id="route-b" class="visually-hidden">The two straight wires line up. The last corner turns toward the lift.</span>
+          <span id="route-c" class="visually-hidden">The two straight wires line up. The last corner turns toward the outside edge.</span>
+        </fieldset>
+        <div class="challenge-actions">
+          <button id="test-route" class="button" type="submit" disabled>TEST</button>
+          <button id="play-again" class="button secondary" type="button" hidden>Try again</button>
+          <button id="share-challenge" class="text-button" type="button">Share the challenge</button>
+        </div>
+        <p id="route-feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="share-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <label id="copy-link" class="copy-link" hidden>Copy this link to share without the solution
+          <input id="share-url" type="url" readonly>
+        </label>
+      </form>
+    </section>
+    <section class="challenge-stores" aria-label="Download Circuits">
+      <p>Play more puzzles like this. Circuits is free to download.</p>
       <div class="store-links">
         <a class="button" href="https://apps.apple.com/us/app/circuits-logic-wire-puzzle/id6836859868">App Store</a>
-        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits">Google Play</a>
+        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits&amp;referrer=utm_source%3Dcircuits_challenge%26utm_medium%3Downed_web%26utm_campaign%3Dfour_wires">Google Play</a>
       </div>
     </section>
-    <div class="challenge-gallery">
-      <figure>
-        <div class="challenge-frame"><img src="lifts-puzzle.webp" width="800" height="1423" fetchpriority="high" alt="An unfinished Circuits board with two lift towers between a battery and an open path. Four wire pieces remain in the tray."></div>
-        <figcaption>Level 134, before the wires are placed.</figcaption>
-      </figure>
-      <details class="solution">
-        <summary><span class="when-closed">Reveal the solution</span><span class="when-open">Hide the solution</span></summary>
-        <figure>
-          <div class="challenge-frame"><img src="lifts-solution.webp" width="800" height="1423" loading="lazy" decoding="async" alt="The lit wires form two branches. The left lift is up and the right lift is down."></div>
-          <figcaption>One branch powers each lift. They reach different floors when you press TEST.</figcaption>
-        </figure>
-        <div class="store-links">
-          <a class="button" href="https://apps.apple.com/us/app/circuits-logic-wire-puzzle/id6836859868">App Store</a>
-          <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits">Google Play</a>
-        </div>
-      </details>
-    </div>
   </main>
   <footer class="footer">
     <div class="footer-inner wrap">
@@ -89,5 +150,145 @@
       <nav class="nav" aria-label="Footer navigation"><a href="../press/">Press kit</a><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a></nav>
     </div>
   </footer>
+  <script>
+    const form = document.querySelector('#route-form');
+    const options = document.querySelector('#route-options');
+    const test = document.querySelector('#test-route');
+    const replay = document.querySelector('#play-again');
+    const frame = document.querySelector('#board-frame');
+    const board = document.querySelector('#board-image');
+    const caption = document.querySelector('#board-caption');
+    const canvas = document.querySelector('#wire-preview');
+    const context = canvas.getContext('2d');
+    const feedback = document.querySelector('#route-feedback');
+    const share = document.querySelector('#share-challenge');
+    const shareFeedback = document.querySelector('#share-feedback');
+    const copyLink = document.querySelector('#copy-link');
+    const shareUrl = document.querySelector('#share-url');
+    const canonical = document.querySelector('link[rel="canonical"]').href;
+    const puzzle = { src: board.getAttribute('src'), alt: board.alt, caption: caption.textContent };
+    const solution = {
+      src: 'lifts-solution.webp',
+      alt: 'The completed circuit glows. The front lift is up and the rear lift is down.',
+      caption: 'Both branches are powered. The front lift goes up and the rear lift goes down.',
+    };
+
+    // Piece positions are taken from the original Level 134 gameplay before the test zooms in.
+    const boardTop = 350;
+    const firstStraight = [[277, 583], [337, 619]];
+    const secondStraight = [[337, 619], [398, 656]];
+    const frontCorner = [[398, 656], [430, 676], [461, 658]];
+    const liftCorner = [[461, 658], [491, 642], [461, 624]];
+    const routes = {
+      a: {
+        pieces: [firstStraight, [[338, 655], [398, 620]], frontCorner, liftCorner],
+        hint: 'The two straight wires split apart. Try lining them up so power can reach the first corner.',
+      },
+      b: { pieces: [firstStraight, secondStraight, frontCorner, liftCorner] },
+      c: {
+        pieces: [firstStraight, secondStraight, frontCorner, [[461, 658], [491, 642], [521, 660]]],
+        hint: 'The last corner turns away from the lift. Try a route that connects to its open socket.',
+      },
+    };
+
+    function drawRoute(route) {
+      if (!context) return;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (!route) return;
+      for (const piece of route.pieces) {
+        context.beginPath();
+        context.lineJoin = 'round';
+        context.lineCap = 'round';
+        piece.forEach(([x, y], index) => {
+          if (index === 0) context.moveTo(x, y - boardTop);
+          else context.lineTo(x, y - boardTop);
+        });
+        context.strokeStyle = '#0a3b42';
+        context.lineWidth = 17;
+        context.stroke();
+        context.strokeStyle = '#72f1df';
+        context.lineWidth = 10;
+        context.stroke();
+      }
+    }
+
+    function setResult(message, result) {
+      feedback.textContent = message;
+      if (result) feedback.dataset.result = result;
+      else delete feedback.dataset.result;
+    }
+
+    function showBoard(state, solved) {
+      frame.classList.toggle('solved', solved);
+      canvas.hidden = solved;
+      board.alt = state.alt;
+      board.src = state.src;
+      caption.textContent = state.caption;
+    }
+
+    form.addEventListener('change', (event) => {
+      if (event.target.name !== 'route') return;
+      test.disabled = false;
+      drawRoute(routes[event.target.value]);
+      setResult('');
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const selection = form.elements.route.value;
+      if (!selection || options.disabled) return;
+      const route = routes[selection];
+      if (route.hint) {
+        setResult(route.hint, 'retry');
+        return;
+      }
+      showBoard(solution, true);
+      options.disabled = true;
+      test.hidden = true;
+      replay.hidden = false;
+      replay.focus();
+      setResult('It works! The front lift goes up and the rear lift goes down.', 'solved');
+    });
+
+    replay.addEventListener('click', () => {
+      form.reset();
+      showBoard(puzzle, false);
+      drawRoute();
+      options.disabled = false;
+      replay.hidden = true;
+      test.hidden = false;
+      test.disabled = true;
+      setResult('');
+      form.querySelector('input[name="route"]').focus();
+    });
+
+    share.addEventListener('click', async () => {
+      shareFeedback.textContent = '';
+      copyLink.hidden = true;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Four wires. Two lifts.', text: 'Can you solve this Circuits puzzle?', url: canonical });
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(canonical);
+          shareFeedback.textContent = 'Challenge link copied.';
+          return;
+        } catch {
+          // Offer the same spoiler-free URL for manual copying when clipboard access is unavailable.
+        }
+      }
+      shareUrl.value = canonical;
+      copyLink.hidden = false;
+      shareUrl.focus();
+      shareUrl.select();
+    });
+
+    form.hidden = false;
+  </script>
 </body>
 </html>
