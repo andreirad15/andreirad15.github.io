@@ -36,9 +36,10 @@
     .solution .when-open { display: none; }
     .solution[open] .when-open { display: inline; }
     .solution[open] .when-closed { display: none; }
+    .solution figure { margin-top: 8px; }
     .solution .store-links { margin-top: 16px; }
     @media (max-width: 760px) {
-      .challenge-page .header-inner { flex-direction: row; align-items: center; flex-wrap: wrap; min-height: 68px; }
+      .challenge-page .header-inner { flex-direction: row; align-items: center; flex-wrap: wrap; min-height: 68px; padding-block: 14px; }
       .challenge-page .header .nav { gap: 14px; }
       .challenge-layout { grid-template-columns: 1fr; gap: 26px; padding-block: 34px 46px; }
       .challenge-copy h1 { max-width: none; margin-bottom: 14px; }
@@ -56,9 +57,9 @@
   </header>
   <main id="main" class="wrap challenge-layout">
     <section class="challenge-copy" aria-labelledby="challenge-title">
-      <h1 id="challenge-title">Four wires. Two lifts.</h1>
+      <h1 id="challenge-title">Four wires.<br>Two lifts.</h1>
       <p class="lead">Trace a path with two straight wires and two corners. Give each lift its own branch so one goes up and the other down.</p>
-      <p>Circuits is free to download on iPhone and Android.</p>
+      <p>Circuits is free to download.</p>
       <div class="store-links">
         <a class="button" href="https://apps.apple.com/us/app/circuits-logic-wire-puzzle/id6836859868">App Store</a>
         <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits">Google Play</a>
