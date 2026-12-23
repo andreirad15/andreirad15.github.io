@@ -41,7 +41,7 @@ try {
   for (const type of ['pointerdown', 'keydown']) canvas.addEventListener(type, () => { touched = true; clearTimeout(idle); });
   for (const b of machines.children) b.addEventListener('click', () => { clearTimeout(idle); if (b.dataset.slug !== current || game.done) pick(b.dataset.slug); });
   soundKey($('sound')); game.open(current); document.fonts.ready.then(() => game.layout());
-} catch (error) { console.warn(error); $('fallback').hidden = false; canvas.hidden = machines.hidden = true; ask.textContent = 'This browser cannot draw the 3D board. The clips below show it running.'; }
+} catch (error) { console.warn(error); $('fallback').hidden = false; stage.classList.add('flat'); words('Lay the wires. Watch it run.', 'This browser cannot draw the 3D board. The clips below show it running.'); }
 /** Nobody touched it for a while: the wire drops in by itself, so whoever only watches still sees it run. */
 function show() {
   if (touched || calm.matches || !game.visible || document.hidden || game.busy || game.done) { if (!touched && !game.done) idle = setTimeout(show, 4000); return; }

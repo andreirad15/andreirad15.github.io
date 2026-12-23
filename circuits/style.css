@@ -142,7 +142,7 @@ button { font: inherit; color: inherit; }
 .won .stores small { display: none; }
 
 .fallback { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; }
-.fallback img { width: min(94vw, 900px); }
+.fallback img { width: min(94vw, 900px); height: auto; }
 
 @media (max-width: 760px) {
   :root { --side: 16px; }
@@ -211,3 +211,6 @@ button { font: inherit; color: inherit; }
 .foot a { text-decoration: none; padding: 3px 0; } .foot a:hover { color: var(--text); text-decoration: underline; }
 .copy { width: min(100%, 330px); padding: 12px 14px; border: 0; border-radius: 13px; background: rgb(0 0 0 / .35); color: inherit; font: inherit; }
 @media (max-width: 860px) { .more-in { grid-template-columns: 1fr; } }
+/* No WebGL: a picture of the board and the stores, without controls that would do nothing. */
+.stage.flat canvas, .stage.flat .tray, .stage.flat .actions, .stage.flat .rows, .stage.flat .machines, .stage.flat .ladder, .stage.flat #sound { display: none; }
+.fallback img { -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent); }

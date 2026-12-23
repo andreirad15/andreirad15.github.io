@@ -42,7 +42,7 @@ try {
     },
   } });
 } catch (error) {
-  console.warn(error); document.getElementById('fallback').hidden = false; canvas.hidden = true;
+  console.warn(error); document.getElementById('fallback').hidden = false; stage.classList.add('flat');
   deck.append(make('p', { className: 'status', textContent: 'This browser cannot draw the 3D board, but your phone can.' }), stores.content.cloneNode(true));
 }
 
