@@ -2,80 +2,251 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Draw the last wire, press TEST, and watch your circuit come to life. 160 logic puzzles. Download free on iPhone and Android.">
-  <meta name="theme-color" content="#0b4553">
-  <title>Circuits: Logic Wire Puzzle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Circuits: Logic Wire Puzzle for iPhone and Android</title>
+  <meta name="description" content="Lay the missing wires, press Test and watch lifts, garage doors, a crane and trains run. 160 handmade circuit puzzles, free on iPhone and Android.">
+  <meta name="theme-color" content="#2e1218">
   <link rel="canonical" href="https://andreirad15.github.io/circuits/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Circuits">
   <meta property="og:url" content="https://andreirad15.github.io/circuits/">
   <meta property="og:title" content="Circuits: Logic Wire Puzzle">
-  <meta property="og:description" content="Draw the last wire, press TEST, and watch your circuit come to life. 160 logic puzzles. Download free on iPhone and Android.">
-  <meta property="og:image" content="https://andreirad15.github.io/circuits/share-preview.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="500">
-  <meta property="og:image:alt" content="Three Circuits gameplay screens with a garage door, a railway crossing, and glowing bulbs.">
+  <meta property="og:description" content="Lay the missing wires, press Test and watch the machine run. 160 handmade puzzles, free on iPhone and Android.">
+  <meta property="og:image" content="https://andreirad15.github.io/circuits/img/share-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A tower crane over a glowing 3D circuit board.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/icon-48.png" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20261223">
+  <link rel="stylesheet" href="home.css?v=20261223">
+  <link rel="modulepreload" href="js/home.js">
+  <link rel="modulepreload" href="js/play.js">
+  <link rel="modulepreload" href="js/board.js">
+  <link rel="modulepreload" href="js/parts.js">
+  <link rel="modulepreload" href="js/desk.js">
+  <link rel="modulepreload" href="js/iso.js">
+  <link rel="modulepreload" href="js/gfx.js">
+  <link rel="modulepreload" href="js/rules.js">
+  <link rel="modulepreload" href="js/levels.js">
+  <link rel="modulepreload" href="js/themes.js">
+  <link rel="modulepreload" href="js/audio.js">
+  <link rel="modulepreload" href="js/stage.js">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"VideoGame","name":"Circuits: Logic Wire Puzzle","url":"https://andreirad15.github.io/circuits/","description":"160 handmade circuit puzzles about lifts, garage doors, a tower crane and a level crossing.","image":"https://andreirad15.github.io/circuits/img/share-home.jpg","genre":"Puzzle","gamePlatform":["iOS","Android"],"operatingSystem":"iOS, Android","applicationCategory":"GameApplication","author":{"@type":"Organization","name":"Poket Studio"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/id6836859868","https://play.google.com/store/apps/details?id=com.andreirad.circuits"]},
+    {"@type":"VideoObject","name":"Circuits: Logic Wire Puzzle, launch trailer","description":"Draw the last wire, press Test and watch bulbs, lifts and trains come to life.","thumbnailUrl":"https://andreirad15.github.io/circuits/videos/3BFcFczOo04.webp","uploadDate":"2026-12-04","duration":"PT20S","embedUrl":"https://www.youtube-nocookie.com/embed/3BFcFczOo04"}
+  ]}
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header"><div class="header-inner wrap"><a class="brand" href="index.html">Circuits<small>Wire-puzzle game</small></a><nav class="nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></div></header>
-  <main id="main" class="wrap">
-    <section class="hero">
-      <div><h1>Light every bulb.</h1><p class="lead">Circuits is a calm wire-puzzle game. Draw wires across the board, connect the battery to every bulb and press TEST. 160 handmade levels in 16 chapters add resistors, switches, bridges, diodes, relays, fuses and multi-section boards.</p><p><a href="challenge/">Try the four-wire challenge</a></p></div>
-      <div class="trail-note">
-        <a class="button" href="https://apps.apple.com/app/id6836859868">App Store</a>
-        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits">Google Play</a>
+  <a class="skip" href="#game">Skip the puzzle</a>
+  <main>
+    <section class="stage hero" id="stage" data-theme="lobby" aria-label="A circuit to finish">
+      <canvas id="board" tabindex="0" role="application" aria-roledescription="circuit board" aria-describedby="keys"></canvas>
+      <p class="unseen" id="keys">With a keyboard: press an arrow key to reach the gap and Enter to lay the wire.</p>
+      <div class="fallback" id="fallback" hidden><img src="img/challenge-still.webp" alt="A Circuits board with a battery and two glass lifts." width="1200" height="760"></div>
+      <header class="bar">
+        <a class="brand" href="./" aria-label="Circuits"><img src="img/icon-256.webp" width="42" height="42" alt=""><span>Circuits</span></a>
+        <nav aria-label="Main"><a href="challenge/">Challenge</a><a href="#videos">Videos</a><a href="#chapters">Chapters</a></nav>
+        <button class="key round" id="sound" type="button"></button>
+        <a class="key" href="#get">Download</a>
+      </header>
+      <div class="intro" id="intro">
+        <h1 id="title">This lift is one wire short.</h1>
+        <p id="ask">Tap the gap to finish the circuit.</p>
+        <p class="quiet" id="pitch">Circuits is a puzzle game where you lay the missing wires, press Test and watch the machine run.</p>
+        <div class="stores">
+          <a class="key gold store" href="https://apps.apple.com/app/circuits-logic-wire-puzzle/id6836859868"><small>Free on the</small>App Store</a>
+          <a class="key gold store" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits&amp;referrer=utm_source%3Dcircuits_site%26utm_medium%3Downed_web%26utm_campaign%3Dhome"><small>Free on</small>Google Play</a>
+        </div>
+      </div>
+      <div class="room"></div>
+      <div class="deck" id="deck">
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="machines" id="machines" role="group" aria-label="Machines">
+          <button class="key" type="button" data-slug="lift" aria-pressed="true">Lift</button><button class="key" type="button" data-slug="door" aria-pressed="false">Garage</button><button class="key" type="button" data-slug="crane" aria-pressed="false">Crane</button><button class="key" type="button" data-slug="crossing" aria-pressed="false">Train</button>
+        </div>
       </div>
     </section>
-    <section class="gameplay" id="gameplay" aria-labelledby="gameplay-title">
-      <h2 id="gameplay-title">Watch the circuits in action</h2>
-      <div class="gameplay-grid">
-        <figure id="three-level-run">
-          <video controls playsinline preload="none" width="360" height="640" poster="gameplay/circuits-three-levels-lamp-garage-crane.jpg" aria-labelledby="clip-full-run" aria-describedby="clip-full-run-description">
-            <source src="gameplay/circuits-three-levels-lamp-garage-crane.mp4" type="video/mp4">
-            <a href="gameplay/circuits-three-levels-lamp-garage-crane.mp4">Watch three complete levels</a>
-          </video>
-          <figcaption><h3 id="clip-full-run">From light bulb to tower crane</h3><p id="clip-full-run-description">Watch every move in levels 1, 122 and 147, from the first wire to the final test. One circuit lights a bulb, another opens a garage door, and the last powers a crane.</p></figcaption>
-        </figure>
-        <figure>
-          <video controls playsinline preload="none" width="360" height="640" poster="gameplay/circuits-l044-long-way-over-v2.jpg" aria-labelledby="clip-44" aria-describedby="clip-44-description">
-            <source src="gameplay/circuits-l044-long-way-over-v2.mp4" type="video/mp4">
-            <a href="gameplay/circuits-l044-long-way-over-v2.mp4">Watch level 44</a>
-          </video>
-          <figcaption><h3 id="clip-44">Level 44 · Crossing wires</h3><p id="clip-44-description">Two paths cross on the board. The final wire lights the bulbs.</p></figcaption>
-        </figure>
-        <figure>
-          <video controls playsinline preload="none" width="360" height="640" poster="gameplay/circuits-l122-lights-on-door-up-v2.jpg" aria-labelledby="clip-122" aria-describedby="clip-122-description">
-            <source src="gameplay/circuits-l122-lights-on-door-up-v2.mp4" type="video/mp4">
-            <a href="gameplay/circuits-l122-lights-on-door-up-v2.mp4">Watch level 122</a>
-          </video>
-          <figcaption><h3 id="clip-122">Level 122 · The garage door</h3><p id="clip-122-description">A lamp and a motor each need a branch. The bulb lights and the door lifts.</p></figcaption>
-        </figure>
-        <figure>
-          <video controls playsinline preload="none" width="360" height="640" poster="gameplay/circuits-l147-site-fuse-v2.jpg" aria-labelledby="clip-147" aria-describedby="clip-147-description">
-            <source src="gameplay/circuits-l147-site-fuse-v2.mp4" type="video/mp4">
-            <a href="gameplay/circuits-l147-site-fuse-v2.mp4">Watch level 147</a>
-          </video>
-          <figcaption><h3 id="clip-147">Level 147 · The two-amp fuse</h3><p id="clip-147-description">The hoist and floodlights share a two-amp fuse. Watch the crane move when the circuit holds.</p></figcaption>
-        </figure>
-        <figure>
-          <video controls playsinline preload="none" width="360" height="640" poster="gameplay/circuits-l051-one-way-v2.jpg" aria-labelledby="clip-51" aria-describedby="clip-51-description">
-            <source src="gameplay/circuits-l051-one-way-v2.mp4" type="video/mp4">
-            <a href="gameplay/circuits-l051-one-way-v2.mp4">Watch level 51</a>
-          </video>
-          <figcaption><h3 id="clip-51">Level 51 · Spot the short circuit</h3><p id="clip-51-description">A wire links the supply and return. Pressing TEST reveals the short circuit.</p></figcaption>
-        </figure>
+
+    <section class="slab" id="game" data-theme="petrol">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="feature">
+          <a class="clip wide" href="https://www.youtube.com/watch?v=3BFcFczOo04" data-id="3BFcFczOo04" data-wide data-title="Circuits launch trailer"><span class="frame"><img src="img/trailer.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span class="play" aria-hidden="true"></span></span><span class="name">Watch the 20-second trailer</span></a>
+          <div class="head"><h2>You lay the wires. The machine does the rest.</h2><p>Bulbs light, garage doors roll up, lifts change floors, a tower crane raises its beam and a barrier drops in time for the train. When something is wrong, the current stops where the problem is, so you can see why.</p></div>
+        </div>
+        <dl class="facts">
+          <div><dt>160 circuits</dt><dd>Handmade, in 16 chapters, from one battery and one bulb to a level crossing.</dd></div>
+          <div><dt>One more every day</dt><dd>The daily circuit is a fresh board, and your streak keeps count.</dd></div>
+          <div><dt>Two views</dt><dd>A 3D board you can walk around, or a flat schematic. Shake the phone to flip.</dd></div>
+          <div><dt>Your own pace</dt><dd>No timer and no account. It works offline, with undo and hints when you want them.</dd></div>
+        </dl>
       </div>
     </section>
-    <section class="feature-strip" aria-label="Highlights">
-      <div><h2>No timer</h2><p>Undo, restart and test as often as you like. Hints show the next stretch of wire.</p></div>
-      <div><h2>Works offline</h2><p>No account needed. Progress is saved on your device.</p></div>
-      <div><h2>Fair ads</h2><p>Ads are never needed to solve a level. Remove Ads is an optional purchase.</p></div>
+
+    <section class="slab opener" id="videos" data-theme="petrol">
+      <div class="wrap" id="gameplay">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div><div class="head"><h2>Watch <span id="count">41</span> clips from the game</h2><p>Most are one level each, from the missing wire to the moment the machine runs.</p></div>
+        <nav class="jumps" aria-label="Clips by machine"><a class="key" href="#crossing">Level crossing</a><a class="key" href="#site">Building site</a><a class="key" href="#lift">Lifts</a><a class="key" href="#garage">Garage</a><a class="key" href="#logic">Bulbs and logic</a><a class="key" href="#tools">Tools you draw with</a></nav></div>
+        <a class="clip wide" href="https://www.youtube.com/watch?v=tJd6l6RT9Zw" data-id="tJd6l6RT9Zw" data-wide data-title="What's new in Circuits"><span class="frame"><img src="videos/tJd6l6RT9Zw.webp" width="1280" height="720" loading="lazy" decoding="async" alt=""><span class="time">0:20</span></span><span class="name">What the last update added</span></a>
+      </div>
+    </section>
+
+    <section class="slab shelf" id="crossing" data-theme="crossing">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>Level crossing</h2><div><p>The barrier has to be down before the train arrives, and up again once it has passed.</p><a class="key" href="challenge/#train">Wire a crossing yourself</a></div></div>
+        <ul class="reel">
+          <li><a class="clip" href="https://www.youtube.com/shorts/mZE3V1rkhrE" data-id="mZE3V1rkhrE"><span class="frame"><img src="videos/mZE3V1rkhrE.webp" srcset="videos/mZE3V1rkhrE.webp 640w, videos/mZE3V1rkhrE-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/mZE3V1rkhrE.mp4"></video><span class="time">0:19</span></span><span class="name">Two tracks. Each gets its light.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/GErojSCewaE" data-id="GErojSCewaE"><span class="frame"><img src="videos/GErojSCewaE.webp" srcset="videos/GErojSCewaE.webp 640w, videos/GErojSCewaE-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/GErojSCewaE.mp4"></video><span class="time">0:15</span></span><span class="name">Red or green? Let the circuit decide.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/rcxWpg7pGpQ" data-id="rcxWpg7pGpQ"><span class="frame"><img src="videos/rcxWpg7pGpQ.webp" srcset="videos/rcxWpg7pGpQ.webp 640w, videos/rcxWpg7pGpQ-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/rcxWpg7pGpQ.mp4"></video><span class="time">0:18</span></span><span class="name">Two tracks. One safe crossing.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/36EVb_OZgCw" data-id="36EVb_OZgCw"><span class="frame"><img src="videos/36EVb_OZgCw.webp" srcset="videos/36EVb_OZgCw.webp 640w, videos/36EVb_OZgCw-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/36EVb_OZgCw.mp4"></video><span class="time">0:14</span></span><span class="name">One train. Two roads.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/jkCp0iizSf4" data-id="jkCp0iizSf4"><span class="frame"><img src="videos/jkCp0iizSf4.webp" srcset="videos/jkCp0iizSf4.webp 640w, videos/jkCp0iizSf4-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/jkCp0iizSf4.mp4"></video><span class="time">0:15</span></span><span class="name">Train incoming. Lower the barrier.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/57MX7qwtlJY" data-id="57MX7qwtlJY"><span class="frame"><img src="videos/57MX7qwtlJY.webp" srcset="videos/57MX7qwtlJY.webp 640w, videos/57MX7qwtlJY-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/57MX7qwtlJY.mp4"></video><span class="time">0:18</span></span><span class="name">Draw the last wire before the train comes</span></a></li>
+          <li hidden data-from="2026-12-23T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/g_Jj6o9hIgQ" data-id="g_Jj6o9hIgQ"><span class="frame"><img src="videos/g_Jj6o9hIgQ.webp" srcset="videos/g_Jj6o9hIgQ.webp 640w, videos/g_Jj6o9hIgQ-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/g_Jj6o9hIgQ.mp4"></video><span class="time">0:15</span></span><span class="name">A train is coming. Protect the fuse.</span></a></li>
+          <li hidden data-from="2026-12-24T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/VC5gl1fhE1g" data-id="VC5gl1fhE1g"><span class="frame"><img src="videos/VC5gl1fhE1g.webp" srcset="videos/VC5gl1fhE1g.webp 640w, videos/VC5gl1fhE1g-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/VC5gl1fhE1g.mp4"></video><span class="time">0:18</span></span><span class="name">Express or freight? The barrier must know.</span></a></li>
+          <li hidden data-from="2026-12-25T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/d9j90_aH8J8" data-id="d9j90_aH8J8"><span class="frame"><img src="videos/d9j90_aH8J8.webp" srcset="videos/d9j90_aH8J8.webp 640w, videos/d9j90_aH8J8-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/d9j90_aH8J8.mp4"></video><span class="time">0:14</span></span><span class="name">Night train. Light the crossing.</span></a></li>
+          <li hidden data-from="2026-12-26T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/cbdmLODi13A" data-id="cbdmLODi13A"><span class="frame"><img src="videos/cbdmLODi13A.webp" srcset="videos/cbdmLODi13A.webp 640w, videos/cbdmLODi13A-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/cbdmLODi13A.mp4"></video><span class="time">0:18</span></span><span class="name">Two roads. Two trains.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab shelf" id="site" data-theme="site">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>Building site</h2><div><p>A hook, a trolley and a beacon, all hanging off the same battery.</p><a class="key" href="challenge/#hook">Start a crane yourself</a></div></div>
+        <ul class="reel">
+          <li><a class="clip" href="https://www.youtube.com/shorts/50sCLf1XWvs" data-id="50sCLf1XWvs"><span class="frame"><img src="videos/50sCLf1XWvs.webp" srcset="videos/50sCLf1XWvs.webp 640w, videos/50sCLf1XWvs-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/50sCLf1XWvs.mp4"></video><span class="time">0:16</span></span><span class="name">Night shift. Light up the site.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/AcLxe0RmeyI" data-id="AcLxe0RmeyI"><span class="frame"><img src="videos/AcLxe0RmeyI.webp" srcset="videos/AcLxe0RmeyI.webp 640w, videos/AcLxe0RmeyI-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/AcLxe0RmeyI.mp4"></video><span class="time">0:17</span></span><span class="name">Hold the trolley. Find the balance.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/oPkCC-H8nYg" data-id="oPkCC-H8nYg"><span class="frame"><img src="videos/oPkCC-H8nYg.webp" srcset="videos/oPkCC-H8nYg.webp 640w, videos/oPkCC-H8nYg-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/oPkCC-H8nYg.mp4"></video><span class="time">0:16</span></span><span class="name">Heavy beam. Double the push.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/ROdha2qwLRs" data-id="ROdha2qwLRs"><span class="frame"><img src="videos/ROdha2qwLRs.webp" srcset="videos/ROdha2qwLRs.webp 640w, videos/ROdha2qwLRs-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/ROdha2qwLRs.mp4"></video><span class="time">0:16</span></span><span class="name">Out along the jib. Make the trolley move.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/FQVTnm0z5ZE" data-id="FQVTnm0z5ZE"><span class="frame"><img src="videos/FQVTnm0z5ZE.webp" srcset="videos/FQVTnm0z5ZE.webp 640w, videos/FQVTnm0z5ZE-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/FQVTnm0z5ZE.mp4"></video><span class="time">0:16</span></span><span class="name">Lower the hook. Follow the current.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/756PMm35h0s" data-id="756PMm35h0s"><span class="frame"><img src="videos/756PMm35h0s.webp" srcset="videos/756PMm35h0s.webp 640w, videos/756PMm35h0s-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/756PMm35h0s.mp4"></video><span class="time">0:17</span></span><span class="name">The final beam. Topping out.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/zUStxze3nUM" data-id="zUStxze3nUM"><span class="frame"><img src="videos/zUStxze3nUM.webp" srcset="videos/zUStxze3nUM.webp 640w, videos/zUStxze3nUM-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/zUStxze3nUM.mp4"></video><span class="time">0:16</span></span><span class="name">The hook goes up. The trolley stays.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/szRtTEdW-iA" data-id="szRtTEdW-iA"><span class="frame"><img src="videos/szRtTEdW-iA.webp" srcset="videos/szRtTEdW-iA.webp 640w, videos/szRtTEdW-iA-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/szRtTEdW-iA.mp4"></video><span class="time">0:16</span></span><span class="name">Start the site. Beacon, then lift.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/IsIPYIpxf0U" data-id="IsIPYIpxf0U"><span class="frame"><img src="videos/IsIPYIpxf0U.webp" srcset="videos/IsIPYIpxf0U.webp 640w, videos/IsIPYIpxf0U-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/IsIPYIpxf0U.mp4"></video><span class="time">0:10</span></span><span class="name">Can a two-amp fuse run this crane?</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab shelf" id="lift" data-theme="lobby">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>Lifts</h2><div><p>Current along the arrow takes a lift up or down. No current holds it still.</p><a class="key" href="challenge/">Send two lifts yourself</a></div></div>
+        <ul class="reel">
+          <li><a class="clip" href="https://www.youtube.com/shorts/7cbyzpE2_G4" data-id="7cbyzpE2_G4"><span class="frame"><img src="videos/7cbyzpE2_G4.webp" srcset="videos/7cbyzpE2_G4.webp 640w, videos/7cbyzpE2_G4-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/7cbyzpE2_G4.mp4"></video><span class="time">0:20</span></span><span class="name">4 wires missing. Can you see the path in 3 seconds?</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/Pybga2stQv4" data-id="Pybga2stQv4"><span class="frame"><img src="videos/Pybga2stQv4.webp" srcset="videos/Pybga2stQv4.webp 640w, videos/Pybga2stQv4-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/Pybga2stQv4.mp4"></video><span class="time">0:15</span></span><span class="name">The tower needs the right flow.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/CYk1N_8afOM" data-id="CYk1N_8afOM"><span class="frame"><img src="videos/CYk1N_8afOM.webp" srcset="videos/CYk1N_8afOM.webp 640w, videos/CYk1N_8afOM-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/CYk1N_8afOM.mp4"></video><span class="time">0:16</span></span><span class="name">One lift holds. One goes up.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/-Wy9FOJY7DE" data-id="-Wy9FOJY7DE"><span class="frame"><img src="videos/-Wy9FOJY7DE.webp" srcset="videos/-Wy9FOJY7DE.webp 640w, videos/-Wy9FOJY7DE-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/-Wy9FOJY7DE.mp4"></video><span class="time">0:16</span></span><span class="name">Hold the lift. Find the midpoint.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/lBts3r4y718" data-id="lBts3r4y718"><span class="frame"><img src="videos/lBts3r4y718.webp" srcset="videos/lBts3r4y718.webp 640w, videos/lBts3r4y718-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/lBts3r4y718.mp4"></video><span class="time">0:16</span></span><span class="name">This lift must not move.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/J2mESR9mQe8" data-id="J2mESR9mQe8"><span class="frame"><img src="videos/J2mESR9mQe8.webp" srcset="videos/J2mESR9mQe8.webp 640w, videos/J2mESR9mQe8-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/J2mESR9mQe8.mp4"></video><span class="time">0:16</span></span><span class="name">One connection. Up one floor.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/KY98MmBAHu0" data-id="KY98MmBAHu0"><span class="frame"><img src="videos/KY98MmBAHu0.webp" srcset="videos/KY98MmBAHu0.webp 640w, videos/KY98MmBAHu0-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/KY98MmBAHu0.mp4"></video><span class="time">0:16</span></span><span class="name">Light the lobby. Move the lift.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/XZkxeHKe7aA" data-id="XZkxeHKe7aA"><span class="frame"><img src="videos/XZkxeHKe7aA.webp" srcset="videos/XZkxeHKe7aA.webp 640w, videos/XZkxeHKe7aA-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/XZkxeHKe7aA.mp4"></video><span class="time">0:18</span></span><span class="name">Swap two wires, power two lifts</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/NZvczQWtAmc" data-id="NZvczQWtAmc"><span class="frame"><img src="videos/NZvczQWtAmc.webp" srcset="videos/NZvczQWtAmc.webp 640w, videos/NZvczQWtAmc-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/NZvczQWtAmc.mp4"></video><span class="time">0:16</span></span><span class="name">Wrong floor? Reverse the route.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/ctGq3XMe02A" data-id="ctGq3XMe02A"><span class="frame"><img src="videos/ctGq3XMe02A.webp" srcset="videos/ctGq3XMe02A.webp 640w, videos/ctGq3XMe02A-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/ctGq3XMe02A.mp4"></video><span class="time">0:16</span></span><span class="name">Going down? Wire it right.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab shelf" id="garage" data-theme="garage">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>Garage</h2><div><p>A motor only lifts its door when the current comes in from the right side.</p><a class="key" href="challenge/#crossed">Open a door yourself</a></div></div>
+        <ul class="reel">
+          <li><a class="clip" href="https://www.youtube.com/shorts/krR146ademo" data-id="krR146ademo"><span class="frame"><img src="videos/krR146ademo.webp" srcset="videos/krR146ademo.webp 640w, videos/krR146ademo-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/krR146ademo.mp4"></video><span class="time">0:16</span></span><span class="name">Light or lift? Why not both.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/oO1eVSUIGI4" data-id="oO1eVSUIGI4"><span class="frame"><img src="videos/oO1eVSUIGI4.webp" srcset="videos/oO1eVSUIGI4.webp 640w, videos/oO1eVSUIGI4-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/oO1eVSUIGI4.mp4"></video><span class="time">0:16</span></span><span class="name">Two garages. One solution.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/hyjebd0-ihw" data-id="hyjebd0-ihw"><span class="frame"><img src="videos/hyjebd0-ihw.webp" srcset="videos/hyjebd0-ihw.webp 640w, videos/hyjebd0-ihw-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/hyjebd0-ihw.mp4"></video><span class="time">0:15</span></span><span class="name">Heavy door. Wrong direction.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/MGSbsBk00p4" data-id="MGSbsBk00p4"><span class="frame"><img src="videos/MGSbsBk00p4.webp" srcset="videos/MGSbsBk00p4.webp 640w, videos/MGSbsBk00p4-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/MGSbsBk00p4.mp4"></video><span class="time">0:15</span></span><span class="name">Wrong way round? Cross the wires.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/_B9evhz9QA0" data-id="_B9evhz9QA0"><span class="frame"><img src="videos/_B9evhz9QA0.webp" srcset="videos/_B9evhz9QA0.webp 640w, videos/_B9evhz9QA0-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/_B9evhz9QA0.mp4"></video><span class="time">0:15</span></span><span class="name">Two batteries. One heavy door.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/v9aeENZP69g" data-id="v9aeENZP69g"><span class="frame"><img src="videos/v9aeENZP69g.webp" srcset="videos/v9aeENZP69g.webp 640w, videos/v9aeENZP69g-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/v9aeENZP69g.mp4"></video><span class="time">0:09</span></span><span class="name">One battery, one bulb and a garage door</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/xKL-k2XWhNA" data-id="xKL-k2XWhNA"><span class="frame"><img src="videos/xKL-k2XWhNA.webp" srcset="videos/xKL-k2XWhNA.webp 640w, videos/xKL-k2XWhNA-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/xKL-k2XWhNA.mp4"></video><span class="time">0:16</span></span><span class="name">Open the door. Keep it quiet.</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/urtkfdbs89Y" data-id="urtkfdbs89Y"><span class="frame"><img src="videos/urtkfdbs89Y.webp" srcset="videos/urtkfdbs89Y.webp 640w, videos/urtkfdbs89Y-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/urtkfdbs89Y.mp4"></video><span class="time">0:15</span></span><span class="name">One loop. One garage.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab shelf" id="logic" data-theme="night">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>Bulbs and logic</h2><div><p>Crossings, diodes, switches, relays and fuses, from the first twelve chapters.</p></div></div>
+        <ul class="reel">
+          <li id="three-level-run"><a class="clip" href="https://www.youtube.com/shorts/TI1QWfvOkkA" data-id="TI1QWfvOkkA"><span class="frame"><img src="videos/TI1QWfvOkkA.webp" srcset="videos/TI1QWfvOkkA.webp 640w, videos/TI1QWfvOkkA-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/TI1QWfvOkkA.mp4"></video><span class="time">0:41</span></span><span class="name">From a light bulb to a tower crane: 3 complete circuits</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/KGrQbL_lY3g" data-id="KGrQbL_lY3g"><span class="frame"><img src="videos/KGrQbL_lY3g.webp" srcset="videos/KGrQbL_lY3g.webp 640w, videos/KGrQbL_lY3g-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/KGrQbL_lY3g.mp4"></video><span class="time">0:08</span></span><span class="name">Can two wires cross and still light the bulbs?</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/Mdx0lBNwEGY" data-id="Mdx0lBNwEGY"><span class="frame"><img src="videos/Mdx0lBNwEGY.webp" srcset="videos/Mdx0lBNwEGY.webp 640w, videos/Mdx0lBNwEGY-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/Mdx0lBNwEGY.mp4"></video><span class="time">0:07</span></span><span class="name">Spot the short circuit before the test</span></a></li>
+          <li hidden data-from="2026-12-27T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/ohohaBhPBKI" data-id="ohohaBhPBKI"><span class="frame"><img src="videos/ohohaBhPBKI.webp" srcset="videos/ohohaBhPBKI.webp 640w, videos/ohohaBhPBKI-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/ohohaBhPBKI.mp4"></video><span class="time">0:15</span></span><span class="name">One switch? You need both.</span></a></li>
+          <li hidden data-from="2026-12-28T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/2NaToVpEUSg" data-id="2NaToVpEUSg"><span class="frame"><img src="videos/2NaToVpEUSg.webp" srcset="videos/2NaToVpEUSg.webp 640w, videos/2NaToVpEUSg-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/2NaToVpEUSg.mp4"></video><span class="time">0:14</span></span><span class="name">Half glow. Find the balance.</span></a></li>
+          <li hidden data-from="2026-12-29T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/qb6KmGOoURc" data-id="qb6KmGOoURc"><span class="frame"><img src="videos/qb6KmGOoURc.webp" srcset="videos/qb6KmGOoURc.webp 640w, videos/qb6KmGOoURc-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/qb6KmGOoURc.mp4"></video><span class="time">0:14</span></span><span class="name">Cross the wires. Keep them separate.</span></a></li>
+          <li hidden data-from="2026-12-30T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/3Cqdz8E94fQ" data-id="3Cqdz8E94fQ"><span class="frame"><img src="videos/3Cqdz8E94fQ.webp" srcset="videos/3Cqdz8E94fQ.webp 640w, videos/3Cqdz8E94fQ-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/3Cqdz8E94fQ.mp4"></video><span class="time">0:15</span></span><span class="name">One way through. Every state tested.</span></a></li>
+          <li hidden data-from="2026-12-31T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/Gmi1k90K9hs" data-id="Gmi1k90K9hs"><span class="frame"><img src="videos/Gmi1k90K9hs.webp" srcset="videos/Gmi1k90K9hs.webp 640w, videos/Gmi1k90K9hs-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/Gmi1k90K9hs.mp4"></video><span class="time">0:13</span></span><span class="name">Flip one switch. Control another.</span></a></li>
+          <li hidden data-from="2027-01-01T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/ZEUmH_UTrfk" data-id="ZEUmH_UTrfk"><span class="frame"><img src="videos/ZEUmH_UTrfk.webp" srcset="videos/ZEUmH_UTrfk.webp 640w, videos/ZEUmH_UTrfk-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/ZEUmH_UTrfk.mp4"></video><span class="time">0:15</span></span><span class="name">Can wires add two bits?</span></a></li>
+          <li hidden data-from="2027-01-02T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/qgSeZRl0oNs" data-id="qgSeZRl0oNs"><span class="frame"><img src="videos/qgSeZRl0oNs.webp" srcset="videos/qgSeZRl0oNs.webp 640w, videos/qgSeZRl0oNs-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/qgSeZRl0oNs.mp4"></video><span class="time">0:14</span></span><span class="name">Do not blow it. Find the safe route.</span></a></li>
+          <li hidden data-from="2027-01-03T20:00:00Z"><a class="clip" href="https://www.youtube.com/shorts/HmGuYEbT-P4" data-id="HmGuYEbT-P4"><span class="frame"><img src="videos/HmGuYEbT-P4.webp" srcset="videos/HmGuYEbT-P4.webp 640w, videos/HmGuYEbT-P4-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/HmGuYEbT-P4.mp4"></video><span class="time">0:14</span></span><span class="name">Light two. Leave one dark.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab shelf" id="tools" data-theme="grove">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>Tools you draw with</h2><div><p>Swap wires, erase with a swipe, or shake the phone to see the same board as a flat schematic.</p></div></div>
+        <ul class="reel">
+          <li><a class="clip" href="https://www.youtube.com/shorts/OTs7gjDrekI" data-id="OTs7gjDrekI"><span class="frame"><img src="videos/OTs7gjDrekI.webp" srcset="videos/OTs7gjDrekI.webp 640w, videos/OTs7gjDrekI-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/OTs7gjDrekI.mp4"></video><span class="time">0:20</span></span><span class="name">This puzzle flips to a schematic when you shake your phone</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/RSRmR0zsl1Q" data-id="RSRmR0zsl1Q"><span class="frame"><img src="videos/RSRmR0zsl1Q.webp" srcset="videos/RSRmR0zsl1Q.webp 640w, videos/RSRmR0zsl1Q-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/RSRmR0zsl1Q.mp4"></video><span class="time">0:20</span></span><span class="name">The most satisfying undo in a puzzle game</span></a></li>
+          <li><a class="clip" href="https://www.youtube.com/shorts/TvpqZpwwEXs" data-id="TvpqZpwwEXs"><span class="frame"><img src="videos/TvpqZpwwEXs.webp" srcset="videos/TvpqZpwwEXs.webp 640w, videos/TvpqZpwwEXs-large.webp 1080w" sizes="(max-width: 700px) 74vw, (max-width: 1080px) 46vw, 300px" width="640" height="480" loading="lazy" decoding="async" alt=""><video muted loop playsinline preload="none" data-src="videos/TvpqZpwwEXs.mp4"></video><span class="time">0:20</span></span><span class="name">Circuits update: swap, erase, 2D view and shake to flip</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slab" id="chapters" data-theme="petrol">
+      <div class="wrap">
+        <span class="line" aria-hidden="true"><i></i></span>
+        <div class="head"><h2>16 chapters on one wire</h2><p>Ten levels each. It starts at a single battery and ends at a level crossing.</p></div>
+        <ol class="route">
+          <li style="--w:#62CFC4;--p:#0D4A56;--b:#052D38;--y:#FFC653"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h14M29 24h14"/><path class="g" d="M19 12v24M29 17v14"/></svg></span><h3>Workbench</h3><p>Wires, loops and branches</p></li>
+          <li style="--w:#8C7CFF;--p:#2A2563;--b:#15123A;--y:#5CE1E6"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 31h10M33 31h10M15 31 31 17"/><circle class="f" cx="15" cy="31" r="3.500"/><circle class="f" cx="33" cy="31" r="3.500"/></svg></span><h3>Switchboard</h3><p>Switches decide where power goes</p></li>
+          <li style="--w:#D9A066;--p:#46301F;--b:#231710;--y:#FFD166"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 13h38M5 35h38M17 13v22M32 13v22"/><circle class="f" cx="17" cy="13" r="3.500"/><circle class="f" cx="32" cy="35" r="3.500"/></svg></span><h3>Long lines</h3><p>Lay out whole schematics yourself</p></li>
+          <li style="--w:#8FC9B4;--p:#2E3236;--b:#1A1C1E;--y:#FFC657"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h6l3-8 6 16 6-16 6 16 3-8h10"/></svg></span><h3>Resistance</h3><p>Bright, dim and in between</p></li>
+          <li style="--w:#7DD3A0;--p:#1E4637;--b:#0F2A22;--y:#FFCB5C"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v38"/><path class="g" d="M5 24h9a10 10 0 0 1 20 0h9"/></svg></span><h3>Crossroads</h3><p>Bridges let wires cross</p></li>
+          <li style="--w:#9DB4FF;--p:#283247;--b:#161C2B;--y:#FFC44D"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h11M32 24h11M32 13v22"/><path class="f" d="M16 13v22l16-11z"/></svg></span><h3>One way</h3><p>Diodes pass current one way only</p></li>
+          <li style="--w:#E39BD6;--p:#45264E;--b:#2A1530;--y:#FFC35C"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h5c0-10 10-10 10 0 0-10 10-10 10 0 0-10 10-10 10 0h5"/><path class="g" d="M7 15h10M31 15h10M17 15l13-8"/></svg></span><h3>Relays</h3><p>Coils that flip other switches</p></li>
+          <li style="--w:#E8C95A;--p:#1E2738;--b:#101522;--y:#FFB347"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h7M18 24h10M36 24h9"/><path class="g" d="M10 13v22M18 18v12M28 13v22M36 18v12"/></svg></span><h3>Overload</h3><p>More batteries, more push</p></li>
+          <li style="--w:#7FB2E5;--p:#252A33;--b:#14171C;--y:#FFC24D"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 10h33v9H10v10h28v9H5"/></svg></span><h3>Long haul</h3><p>Big boards, one section at a time</p></li>
+          <li style="--w:#E0A47A;--p:#3A2A22;--b:#1E1410;--y:#FFC857"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h40"/><rect class="g" x="12" y="15" width="24" height="18" rx="5"/></svg></span><h3>Fuse box</h3><p>Every amp has a budget</p></li>
+          <li style="--w:#6EE7F2;--p:#1F2340;--b:#0E1020;--y:#FFD45E"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24h7M38 24h7M10 13v22M38 13v22M10 13h8M30 13h8M10 35h7M31 35h7M17 35l12-7"/><circle class="g" cx="24" cy="13" r="6"/></svg></span><h3>Remix</h3><p>Everything you know, mixed together</p></li>
+          <li style="--w:#7DF2C4;--p:#1A2B45;--b:#0B1426;--y:#FFD36B"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24h9M35 24h9"/><circle class="g" cx="24" cy="24" r="11"/><path class="g" d="m16.500 16.500 15 15m0-15-15 15"/></svg></span><h3>Night shift</h3><p>One right way to wire each board</p></li>
+          <li style="--w:#F0A04B;--p:#3A3B36;--b:#222320;--y:#FFD050"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 22 24 8l17 14M12 19v21h24V19"/><path class="g" d="M18 27h12M18 33h12"/></svg></span><h3>Garage</h3><p>Motors that lift the door</p></li>
+          <li style="--w:#E3B867;--p:#4E2430;--b:#2E1218;--y:#FFD36B"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="5" width="26" height="38" rx="5"/><path class="g" d="m18 20 6-6 6 6M18 28l6 6 6-6"/></svg></span><h3>Lift</h3><p>Up a floor, down a floor, or hold still</p></li>
+          <li style="--w:#B8C4CF;--p:#30353B;--b:#1B1E22;--y:#FFB547"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 43V7M8 43h14M5 15h38M15 7l25 8M15 7 5 15"/><path class="g" d="M35 15v9M30 24h10v8H30z"/></svg></span><h3>Building site</h3><p>A crane: the hook, the trolley and the beacon</p></li>
+          <li style="--w:#C7C2CF;--p:#352E3D;--b:#1E1A24;--y:#FFC653"><span class="node"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="g" d="m10 7 20 13M30 7 10 20"/><path d="M20 13v30M13 43h14M20 31h23"/></svg></span><h3>Level crossing</h3><p>Barriers and lights that answer the train</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slab last" id="get" data-theme="lobby">
+      <div class="wrap">
+        <div class="finish">
+          <span class="line" aria-hidden="true"><i></i></span>
+          <img class="bulb" src="img/icon-256.webp" width="150" height="150" loading="lazy" alt="">
+          <div>
+            <h2>Free on iPhone and Android</h2>
+            <p>With ads and optional purchases. No puzzle ever needs an ad.</p>
+            <div class="stores">
+              <a class="key gold store" href="https://apps.apple.com/app/circuits-logic-wire-puzzle/id6836859868"><small>For iPhone and iPad</small>App Store</a>
+              <a class="key gold store" href="https://play.google.com/store/apps/details?id=com.andreirad.circuits&amp;referrer=utm_source%3Dcircuits_site%26utm_medium%3Downed_web%26utm_campaign%3Dhome"><small>For Android</small>Google Play</a>
+            </div>
+          </div>
+          <figure class="scan"><svg class="qr" role="img" aria-label="QR code that opens Circuits in your phone's store" viewBox="0 0 33 33" class="segno"><path class="qrline" stroke="currentColor" d="M0 0.5h7m1 0h1m2 0h2m4 0h3m2 0h2m2 0h7m-33 1h1m5 0h1m1 0h3m3 0h1m1 0h1m1 0h7m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h12m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h5m2 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h2m2 0h2m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h1m4 0h2m1 0h1m1 0h1m1 0h2m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h2m2 0h1m1 0h3m1 0h3m-23 1h2m1 0h1m1 0h2m2 0h2m1 0h1m3 0h1m2 0h2m1 0h2m1 0h1m1 0h5m-33 1h1m1 0h1m1 0h1m2 0h1m3 0h8m1 0h3m1 0h4m3 0h2m-33 1h2m1 0h1m1 0h3m1 0h5m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h3m-33 1h2m5 0h3m2 0h1m1 0h1m2 0h2m1 0h3m3 0h1m1 0h1m-29 1h5m1 0h4m1 0h3m2 0h1m1 0h5m1 0h3m2 0h1m1 0h2m-33 1h2m2 0h2m1 0h2m2 0h1m1 0h1m4 0h2m1 0h1m2 0h3m2 0h1m2 0h1m-31 1h2m2 0h1m1 0h1m2 0h2m3 0h2m3 0h2m2 0h1m1 0h1m3 0h2m-32 1h4m5 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m1 0h1m3 0h2m1 0h2m3 0h4m3 0h2m-27 1h4m4 0h2m1 0h1m1 0h1m1 0h1m2 0h1m5 0h4m4 0h1m-33 1h1m1 0h5m3 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h1m5 0h3m-33 1h3m4 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h6m2 0h2m2 0h1m-32 1h1m1 0h1m1 0h3m3 0h1m3 0h1m2 0h2m1 0h2m3 0h2m2 0h1m-28 1h1m1 0h1m3 0h2m1 0h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h2m2 0h3m-33 1h1m1 0h8m3 0h3m2 0h1m1 0h1m1 0h1m3 0h2m3 0h2m-32 1h3m3 0h5m1 0h3m2 0h5m5 0h1m3 0h1m-33 1h1m4 0h3m1 0h6m1 0h3m2 0h1m2 0h5m-21 1h3m2 0h1m3 0h2m2 0h1m1 0h2m3 0h2m1 0h2m-33 1h7m1 0h1m3 0h3m6 0h1m1 0h2m1 0h1m1 0h1m1 0h3m-33 1h1m5 0h1m5 0h2m3 0h3m1 0h2m1 0h1m3 0h1m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h9m4 0h1m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m3 0h2m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h3m5 0h1m4 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h1m1 0h1m2 0h4m1 0h3m2 0h1m2 0h1m-32 1h7m3 0h3m1 0h1m2 0h2m2 0h4m3 0h1m2 0h2"/></svg><figcaption>Scan it with your phone</figcaption></figure>
+        </div>
+        <footer class="foot"><p>© 2026 Poket Studio</p><nav aria-label="Footer"><a href="challenge/">Four-wire challenge</a><a href="press/">Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:rovideotuts@gmail.com?subject=Circuits">Email</a></nav></footer>
+      </div>
     </section>
   </main>
-  <footer class="footer"><div class="footer-inner wrap"><p><strong>Circuits</strong><small>© 2026 Eugen Andrei Rad. Romania.</small></p><nav class="nav" aria-label="Footer navigation"><a href="press/">Press kit</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:rovideotuts@gmail.com">Email</a></nav></div></footer>
+  <script type="module" src="js/home.js"></script>
+  <script type="module" src="js/clips.js"></script>
 </body>
 </html>
