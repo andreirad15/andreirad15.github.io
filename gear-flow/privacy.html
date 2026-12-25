@@ -18,8 +18,8 @@
 <main id="content" class="wrap">
 <p class="eyebrow">Your information</p>
 <h1>Privacy policy</h1>
-<p class="date">Last updated: <time datetime="2026-10-05">5 October 2026</time></p>
-<p class="lead">Gear Flow stores your puzzle progress on your device. Ads and online leaderboards use services provided by Google and Apple. This page explains what the game sends, what stays local, and the choices available to you.</p>
+<p class="date">Last updated: <time datetime="2026-12-25">25 December 2026</time></p>
+<p class="lead">Gear Flow stores your puzzle progress on your device. Our advertising and leaderboard providers include Google, Unity and Apple. This page explains what the game sends, what stays local, and the choices available to you.</p>
 <p>This policy covers <strong>Gear Flow: Mechanical Puzzles</strong> for Android and iOS and these support pages. For questions or privacy requests, contact the Gear Flow developer at <a class="contact" href="mailto:andrei.rad@syncorm.com">andrei.rad@syncorm.com</a>.</p>
 <nav class="toc" aria-label="On this page"><a href="#local">Local progress</a><a href="#ads">Advertisements</a><a href="#leaderboards">Leaderboards</a><a href="#purchases">Purchases</a><a href="#support">Support</a><a href="#choices">Your choices</a></nav>
 <section id="local"><h2>1. Information stored on your device</h2>
@@ -27,9 +27,11 @@
 <p>This local save is used to resume play and keep your progress. It is not uploaded to a Gear Flow account server. Online leaderboards receive only the score totals described below. There is no separate Gear Flow account, password or cloud-save service.</p>
 </section>
 <section id="ads"><h2>2. Advertisements and privacy choices</h2>
-<p>Gear Flow uses Google AdMob for banner ads, occasional ads between levels and optional rewarded videos. Google’s advertising services can process your IP address and approximate location, device or advertising identifiers, ad views and interactions, and diagnostic or performance information. Google uses this information to deliver and measure ads, maintain its services and help detect invalid activity.</p>
+<p>Gear Flow shows banner ads, occasional ads between levels and optional rewarded videos. Versions through 1.1.0 request ads directly from Google AdMob. Starting with 1.1.1, Unity LevelPlay selects ads from providers including Google AdMob, Unity Ads and, while available, ironSource.</p>
+<p>Advertising providers may process approximate location inferred from IP address, user and device identifiers, language, device model, screen size, connection type, time spent in the app, ad views and interactions, purchase history, and performance and diagnostic data. They use this information to serve, personalize and measure ads, analyze usage, ensure compatibility and detect fraud. The purchase verification service described below handles store receipts separately.</p>
+<p>Where consent is required to store information on your device for advertising, version 1.1.1 checks that choice before starting mediation. On iOS you may also see an Apple permission request to track activity across other companies’ apps and websites for personalized ads and measurement. Declining does not block the puzzles. You can change that permission in iOS Settings under Privacy &amp; Security → Tracking.</p>
 <p>Google’s privacy messages present the choices that apply to you and ask for consent where required. Where available, open <strong>Settings → Privacy options</strong> to review or change your choices. Your device also offers advertising and privacy controls.</p>
-<p>Google may process and share advertising information under its own policies, including with advertising partners. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>, Google’s <a href="https://developers.google.com/admob/unity/privacy/play-data-disclosure">Android advertising data disclosure</a>, and its <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">iOS advertising data disclosure</a>.</p>
+<p>Google and Unity may share advertising information with their partners as described in their policies. Read the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>, Google’s <a href="https://developers.google.com/admob/unity/privacy/play-data-disclosure">Android advertising data disclosure</a>, and its <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">iOS advertising data disclosure</a>.</p>
 <p>Removing banner and between-level ads does not disable optional rewarded videos or platform leaderboard services.</p>
 </section>
 <section id="leaderboards"><h2>3. Google Play Games and Apple Game Center</h2>
@@ -38,6 +40,7 @@
 <p>Google and Apple also process information when you use their gaming services. Learn more in <a href="https://developer.android.com/games/pgs/data-collection">Google Play Games’ data disclosure</a> and <a href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center &amp; Privacy</a>.</p>
 </section>
 <section id="purchases"><h2>4. Purchases and restoration</h2>
+<p>The app creates a random installation ID and sends it to the purchase verification service when checking for refunds or revoked purchases, including at startup and periodically while the store is connected. These checks can happen even if you have never bought anything. The service uses a hash of the ID to match the installation to verified purchases. Starting with 1.1.1, the app also checks that the service responds before opening checkout or a manual restore.</p>
 <p>If you make or restore a purchase, the app uses product and transaction identifiers, store receipts or signed transaction confirmations, the device platform and restoration details to validate the purchase, deliver its benefits and prevent duplicate fulfillment. This information may be sent to a purchase-verification service for that purpose.</p>
 <p>Google Play or the Apple App Store handles payment. Gear Flow does not ask for your payment-card details. Permanent purchase benefits and consumable hint balances are stored with your local game data; restoring a permanent purchase does not restore hints you have already used.</p>
 </section>
@@ -48,12 +51,12 @@
 <section id="choices"><h2>6. Storage, deletion and your choices</h2>
 <ul>
 <li><strong>Local progress:</strong> stays on your device until the app replaces it or its stored data is removed. Operating-system backups may preserve or restore app data, depending on your device settings.</li>
-<li><strong>Advertising:</strong> use the available in-game Privacy options and your device’s advertising controls. Google manages data it receives under its own retention and deletion policies.</li>
+<li><strong>Advertising:</strong> use the available in-game Privacy options and your device’s advertising controls. Google and Unity each apply their own retention and deletion policies to information they receive.</li>
 <li><strong>Leaderboard data:</strong> manage your gaming profile through Google Play Games or Game Center. Deleting the app’s local data does not automatically delete results already submitted to a platform.</li>
 <li><strong>Support information:</strong> contact us to ask about access, correction or deletion of correspondence we hold. We keep it for handling the request and any necessary follow-up or applicable obligations.</li>
 </ul>
-<p>Depending on your location, you may have additional rights concerning your personal information, including access, correction, deletion, objection or withdrawal of consent. Send requests to <a class="contact" href="mailto:andrei.rad@syncorm.com">andrei.rad@syncorm.com</a>. Requests involving data held independently by Google or Apple may need to be made through those services.</p>
-<p>Google, Apple and hosting or email providers may process information outside your country. Their policies explain their processing locations and safeguards.</p>
+<p>Depending on your location, you may have additional rights concerning your personal information, including access, correction, deletion, objection or withdrawal of consent. Send requests to <a class="contact" href="mailto:andrei.rad@syncorm.com">andrei.rad@syncorm.com</a>. Requests involving data held independently by Google, Unity or Apple may need to be made through those services.</p>
+<p>Google, Unity, Apple and hosting or email providers may process information outside your country. Their policies explain their processing locations and safeguards.</p>
 </section>
 <section><h2>7. Families and changes to this policy</h2>
 <p>Gear Flow does not ask for a date of birth. Parents or guardians can contact us with privacy questions. Platform accounts and advertising services have their own age-related settings and rules.</p>
